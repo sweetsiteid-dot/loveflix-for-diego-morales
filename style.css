@@ -1,0 +1,1457 @@
+
+/* =========================
+   LOVEFLIX — 4TH MENSIVERSARY
+   HANIF ARSYAD & ARSACHA ASHEYLINE
+========================= */
+
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --red:#e50914;
+    --red-light:#ff3545;
+    --black:#080808;
+    --dark:#141414;
+    --card:#181818;
+    --white:#fff;
+    --muted:#bcbcbc;
+}
+
+body{
+    background:var(--black);
+    color:var(--white);
+    overflow-x:hidden;
+}
+
+img{
+    width:100%;
+    display:block;
+}
+
+a{
+    text-decoration:none;
+    color:white;
+}
+
+button{
+    font-family:inherit;
+}
+
+.hidden{
+    display:none !important;
+}
+
+/* =========================
+   LOADING SCREEN
+========================= */
+
+#loadingScreen{
+    position:fixed;
+    inset:0;
+    background:#000;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.netflix-logo{
+    font-size:clamp(2.5rem,8vw,4rem);
+    font-weight:800;
+    color:var(--red);
+    letter-spacing:5px;
+    animation:pulseLogo 2s infinite;
+    text-shadow:0 0 30px rgba(229,9,20,.3);
+}
+
+#loadingScreen p{
+    margin-top:15px;
+    color:#ccc;
+    font-size:.9rem;
+    letter-spacing:1px;
+}
+
+@keyframes pulseLogo{
+    0%,100%{
+        transform:scale(1);
+        opacity:1;
+    }
+    50%{
+        transform:scale(1.07);
+        opacity:.8;
+    }
+}
+
+/* =========================
+   PIN SCREEN
+========================= */
+
+#pinScreen{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,.75),
+        rgba(0,0,0,.93)
+    ),
+    url("foto1.jpg");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.pin-box{
+    width:100%;
+    max-width:390px;
+    padding:40px 30px;
+
+    border-radius:24px;
+
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.12);
+
+    text-align:center;
+
+    box-shadow:0 20px 80px rgba(0,0,0,.4);
+}
+
+.pin-box h2{
+    font-size:1.5rem;
+    margin-bottom:10px;
+}
+
+.pin-box p{
+    color:#bbb;
+    margin-bottom:25px;
+    font-size:.9rem;
+}
+
+.pin-box input{
+    width:100%;
+    padding:16px;
+    border:1px solid rgba(255,255,255,.15);
+    outline:none;
+    border-radius:14px;
+
+    text-align:center;
+    font-size:1.3rem;
+    letter-spacing:8px;
+
+    color:#fff;
+    background:rgba(0,0,0,.5);
+
+    margin-bottom:18px;
+}
+
+.pin-box input:focus{
+    border-color:var(--red);
+    box-shadow:0 0 15px rgba(229,9,20,.2);
+}
+
+.pin-box button{
+    width:100%;
+    padding:15px;
+
+    border:none;
+    border-radius:14px;
+
+    background:var(--red);
+    color:white;
+
+    font-weight:700;
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.pin-box button:hover{
+    background:var(--red-light);
+    transform:translateY(-2px);
+}
+
+#pinError{
+    display:block;
+    margin-top:15px;
+    color:#ff5555;
+    font-size:.85rem;
+}
+
+/* =========================
+   PROFILE SCREEN
+========================= */
+
+#profileScreen{
+    min-height:100vh;
+    background:#101010;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    padding:30px;
+}
+
+#profileScreen h1{
+    margin-bottom:45px;
+    font-size:clamp(1.8rem,5vw,2.5rem);
+}
+
+.profiles{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+}
+
+.profile-card{
+    cursor:pointer;
+    transition:.35s;
+    text-align:center;
+}
+
+.profile-card:hover{
+    transform:translateY(-8px) scale(1.04);
+}
+
+.profile-card img{
+    width:150px;
+    height:150px;
+    border-radius:20px;
+
+    object-fit:cover;
+
+    border:3px solid transparent;
+    transition:.3s;
+}
+
+.profile-card:hover img{
+    border-color:var(--red);
+    box-shadow:0 0 30px rgba(229,9,20,.35);
+}
+
+.profile-card p{
+    margin-top:15px;
+    font-weight:600;
+    font-size:1rem;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:999;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 6%;
+
+    background:
+    linear-gradient(
+        to bottom,
+        rgba(0,0,0,.95),
+        rgba(0,0,0,.4),
+        transparent
+    );
+}
+
+.logo{
+    color:var(--red);
+    font-size:1.8rem;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav ul li a{
+    color:#ddd;
+    font-size:.9rem;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:var(--red-light);
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero{
+    min-height:100vh;
+
+    background-size:cover;
+    background-position:center;
+
+    position:relative;
+
+    display:flex;
+    align-items:center;
+
+    padding:100px 8%;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(
+        to right,
+        rgba(0,0,0,.96) 0%,
+        rgba(0,0,0,.75) 45%,
+        rgba(0,0,0,.15) 100%
+    ),
+    linear-gradient(
+        to top,
+        rgba(8,8,8,1),
+        transparent 40%
+    );
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:650px;
+}
+
+.badge{
+    display:inline-block;
+
+    background:var(--red);
+    padding:7px 14px;
+
+    border-radius:6px;
+
+    font-size:.75rem;
+    font-weight:700;
+    letter-spacing:1px;
+
+    margin-bottom:20px;
+}
+
+.hero-content h1{
+    font-size:clamp(2.5rem,7vw,5rem);
+    line-height:1.05;
+
+    margin-bottom:20px;
+    font-weight:800;
+}
+
+.hero-content h3{
+    color:#ddd;
+    margin-bottom:18px;
+    font-weight:500;
+}
+
+.hero-content p{
+    color:#ccc;
+    line-height:1.9;
+    max-width:530px;
+    font-size:.95rem;
+}
+
+.hero-buttons{
+    margin-top:30px;
+
+    display:flex;
+    gap:15px;
+}
+
+.play-btn,
+.info-btn{
+    padding:14px 25px;
+    border:none;
+    border-radius:9px;
+
+    cursor:pointer;
+    font-weight:700;
+
+    transition:.3s;
+}
+
+.play-btn{
+    background:white;
+    color:black;
+}
+
+.play-btn:hover{
+    background:#ddd;
+    transform:translateY(-3px);
+}
+
+.info-btn{
+    background:rgba(255,255,255,.18);
+    color:white;
+
+    backdrop-filter:blur(10px);
+}
+
+.info-btn:hover{
+    background:rgba(255,255,255,.3);
+    transform:translateY(-3px);
+}
+
+/* =========================
+   GENERAL SECTION
+========================= */
+
+.section{
+    padding:90px 6%;
+    position:relative;
+}
+
+.section h2{
+    font-size:clamp(1.5rem,4vw,2rem);
+    margin-bottom:30px;
+    font-weight:700;
+}
+
+/* =========================
+   CONTINUE WATCHING
+========================= */
+
+.movie-row{
+    display:flex;
+    gap:20px;
+
+    overflow-x:auto;
+    padding:5px 5px 20px;
+
+    scroll-snap-type:x mandatory;
+}
+
+.movie-row::-webkit-scrollbar{
+    height:5px;
+}
+
+.movie-row::-webkit-scrollbar-thumb{
+    background:var(--red);
+    border-radius:20px;
+}
+
+.movie-card{
+    min-width:250px;
+
+    background:var(--card);
+    border-radius:15px;
+    overflow:hidden;
+
+    transition:.35s;
+    cursor:pointer;
+
+    scroll-snap-align:start;
+}
+
+.movie-card:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:0 15px 35px rgba(0,0,0,.4);
+}
+
+.movie-card img{
+    height:320px;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.movie-card:hover img{
+    transform:scale(1.04);
+}
+
+.movie-info{
+    padding:17px;
+    position:relative;
+}
+
+.movie-info h3{
+    margin-bottom:7px;
+    font-size:1rem;
+}
+
+.movie-info p{
+    color:#aaa;
+    font-size:.85rem;
+}
+
+/* =========================
+   PHOTO GALLERY
+========================= */
+
+.grid-gallery{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(160px,1fr));
+
+    gap:18px;
+}
+
+.poster{
+    overflow:hidden;
+    border-radius:15px;
+
+    cursor:pointer;
+    transition:.35s;
+
+    background:var(--card);
+    position:relative;
+}
+
+.poster:hover{
+    transform:translateY(-7px);
+    box-shadow:0 15px 35px rgba(0,0,0,.5);
+}
+
+.poster img{
+    height:280px;
+    object-fit:cover;
+
+    transition:.5s;
+}
+
+.poster:hover img{
+    transform:scale(1.07);
+}
+
+/* =========================
+   LOVE LETTER
+========================= */
+
+.letter-box{
+    max-width:850px;
+    margin:auto;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(229,9,20,.13),
+        rgba(255,255,255,.025)
+    );
+
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:24px;
+
+    padding:clamp(25px,5vw,45px);
+
+    line-height:2;
+    position:relative;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.2);
+}
+
+.letter-box h3{
+    margin-bottom:25px;
+    color:#fff;
+    font-size:1.2rem;
+}
+
+.letter-box p{
+    color:#ddd;
+    font-size:.95rem;
+}
+
+/* =========================
+   ACHIEVEMENTS
+========================= */
+
+.achievement-box{
+    max-width:700px;
+    margin:auto;
+
+    display:grid;
+    gap:15px;
+}
+
+.achievement{
+    background:var(--card);
+
+    border-left:4px solid var(--red);
+
+    padding:18px 20px;
+    border-radius:12px;
+
+    font-weight:500;
+    transition:.3s;
+}
+
+.achievement:hover{
+    transform:translateX(5px);
+    background:#222;
+}
+
+.achievement.done{
+    background:#1f3623;
+    border-left-color:#4ade80;
+}
+
+/* =========================
+   MEMORY MATCH GAME
+========================= */
+
+.game-desc{
+    text-align:center;
+    color:#bcbcbc;
+    margin-bottom:30px;
+}
+
+.memory-grid{
+    max-width:600px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.memory-card{
+    aspect-ratio:1/1;
+
+    position:relative;
+    cursor:pointer;
+
+    transform-style:preserve-3d;
+    transition:transform .5s;
+}
+
+.memory-card.flip{
+    transform:rotateY(180deg);
+}
+
+.memory-card .front,
+.memory-card .back{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:16px;
+    backface-visibility:hidden;
+
+    font-size:2.3rem;
+}
+
+.memory-card .front{
+    background:
+    linear-gradient(
+        135deg,
+        #e50914,
+        #9c0710
+    );
+
+    color:white;
+    font-weight:800;
+}
+
+.memory-card .back{
+    background:#242424;
+    border:1px solid rgba(255,255,255,.1);
+
+    transform:rotateY(180deg);
+}
+
+.memory-card:hover .front{
+    box-shadow:0 0 20px rgba(229,9,20,.3);
+}
+
+#memoryResult{
+    margin-top:30px;
+    text-align:center;
+
+    font-size:1.05rem;
+    font-weight:600;
+
+    color:#4ade80;
+}
+
+/* =========================
+   SECRET EPISODE
+========================= */
+
+.secret-lock{
+    text-align:center;
+    max-width:700px;
+    margin:auto;
+}
+
+.secret-lock p{
+    color:#c9c9c9;
+    margin-bottom:25px;
+    line-height:1.8;
+}
+
+#unlockBtn{
+    padding:15px 30px;
+    border:none;
+    border-radius:12px;
+
+    background:#444;
+    color:white;
+
+    font-weight:700;
+    cursor:not-allowed;
+    transition:.3s;
+}
+
+#unlockBtn.active{
+    background:var(--red);
+    cursor:pointer;
+    box-shadow:0 0 25px rgba(229,9,20,.3);
+}
+
+#unlockBtn.active:hover{
+    transform:scale(1.05);
+}
+
+#secretContent{
+    max-width:800px;
+    margin:45px auto 0;
+    text-align:center;
+}
+
+.secret-photo{
+    width:100%;
+    max-width:350px;
+    margin:0 auto 25px;
+
+    border-radius:20px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+
+#secretContent h3{
+    margin-bottom:18px;
+    font-size:1.4rem;
+}
+
+#secretContent p{
+    color:#d1d1d1;
+    line-height:2;
+}
+
+/* =========================
+   QUIZ
+========================= */
+
+.quiz-box{
+    max-width:650px;
+    margin:auto;
+
+    text-align:center;
+
+    background:var(--card);
+    padding:35px;
+
+    border-radius:22px;
+    border:1px solid rgba(255,255,255,.06);
+}
+
+.quiz-box h3{
+    margin-bottom:25px;
+    font-size:1.2rem;
+}
+
+.quiz-box button{
+    width:100%;
+    margin:9px 0;
+
+    padding:15px;
+
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:12px;
+
+    background:#262626;
+    color:white;
+
+    cursor:pointer;
+    transition:.3s;
+}
+
+.quiz-box button:hover{
+    background:var(--red);
+    transform:translateY(-2px);
+}
+
+#quizResult{
+    margin-top:20px;
+    font-weight:600;
+    min-height:25px;
+}
+
+/* =========================
+   HIDDEN HEARTS
+========================= */
+
+.hidden-heart{
+    position:absolute;
+
+    cursor:pointer;
+    font-size:1.3rem;
+
+    animation:heartFloat 2.5s infinite;
+
+    z-index:10;
+    filter:drop-shadow(0 0 8px rgba(255,0,50,.4));
+}
+
+.hero .hidden-heart{
+    top:25%;
+    right:12%;
+}
+
+.letter-heart{
+    top:20px;
+    right:20px;
+}
+
+.game-heart{
+    top:20px;
+    left:20px;
+}
+
+@keyframes heartFloat{
+    0%,100%{
+        transform:translateY(0) scale(1);
+    }
+
+    50%{
+        transform:translateY(-9px) scale(1.1);
+    }
+}
+
+/* =========================
+   SEASON PROGRESS
+========================= */
+
+.season-box{
+    max-width:700px;
+    margin:auto;
+    text-align:center;
+}
+
+.progress-bar{
+    width:100%;
+    height:18px;
+
+    background:#252525;
+    border-radius:999px;
+
+    overflow:hidden;
+    margin-bottom:18px;
+}
+
+.progress-fill{
+    width:0%;
+    height:100%;
+
+    background:
+    linear-gradient(
+        90deg,
+        #e50914,
+        #ff6570
+    );
+
+    border-radius:999px;
+    transition:width .6s ease;
+}
+
+#progressText{
+    color:#ccc;
+    margin-bottom:22px;
+}
+
+#seasonBadge{
+    background:var(--card);
+
+    padding:22px;
+    border-radius:16px;
+
+    font-weight:700;
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.season-heart{
+    top:20px;
+    right:25px;
+}
+
+/* =========================
+   ENDING CREDITS
+========================= */
+
+.credits-section{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:80px 20px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,.92),
+        rgba(0,0,0,.98)
+    );
+
+    position:relative;
+    overflow:hidden;
+}
+
+.credits-wrapper{
+    max-width:700px;
+    position:relative;
+    z-index:2;
+}
+
+.credits-wrapper h1{
+    font-size:clamp(2.2rem,6vw,3.5rem);
+    margin-bottom:15px;
+
+    color:var(--red);
+    letter-spacing:3px;
+}
+
+.credits-wrapper h2{
+    font-size:1.5rem;
+    margin-bottom:10px;
+}
+
+.credits-wrapper p{
+    color:#aaa;
+    font-size:.9rem;
+    letter-spacing:1px;
+}
+
+.credits-heart{
+    bottom:40px;
+    right:40px;
+}
+
+/* =========================
+   FINAL SCREEN
+========================= */
+
+.final-screen{
+    padding:100px 6%;
+}
+
+.final-card{
+    max-width:700px;
+    margin:auto;
+
+    text-align:center;
+
+    background:
+    linear-gradient(
+        145deg,
+        #1b1b1b,
+        #101010
+    );
+
+    border-radius:25px;
+    padding:45px 30px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:0 20px 70px rgba(0,0,0,.3);
+}
+
+.final-card h1{
+    margin-bottom:20px;
+    font-size:clamp(1.5rem,4vw,2rem);
+}
+
+.final-card p{
+    color:#c9c9c9;
+    line-height:2;
+}
+
+.renew-btn{
+    margin-top:30px;
+
+    padding:16px 35px;
+
+    border:none;
+    border-radius:14px;
+
+    background:var(--red);
+    color:white;
+
+    cursor:pointer;
+    font-weight:700;
+
+    transition:.3s;
+}
+
+.renew-btn:hover{
+    background:var(--red-light);
+    transform:scale(1.06);
+    box-shadow:0 0 25px rgba(229,9,20,.3);
+}
+
+#renewMessage{
+    margin-top:22px;
+    color:#4ade80;
+    font-weight:600;
+}
+
+/* =========================
+   ACHIEVEMENT POPUP
+========================= */
+
+.achievement-popup{
+    position:fixed;
+    top:20px;
+    right:20px;
+
+    background:#1f3623;
+    color:white;
+
+    padding:16px 22px;
+    border-radius:13px;
+
+    font-weight:600;
+    font-size:.9rem;
+
+    z-index:9999;
+
+    transform:translateX(400px);
+    transition:.4s;
+}
+
+.achievement-popup.show{
+    transform:translateX(0);
+}
+
+/* =========================
+   SEASON COMPLETED POPUP
+========================= */
+
+.season-unlocked{
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,.93);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    z-index:10000;
+}
+
+.unlock-box{
+    width:100%;
+    max-width:500px;
+
+    background:#181818;
+
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:24px;
+
+    text-align:center;
+    padding:35px 25px;
+
+    box-shadow:0 20px 80px rgba(0,0,0,.5);
+}
+
+.unlock-box h1{
+    color:var(--red);
+    font-size:1.5rem;
+    margin-bottom:20px;
+}
+
+.unlock-box p{
+    color:#cfcfcf;
+    line-height:1.9;
+    margin-bottom:25px;
+}
+
+.unlock-box h3{
+    margin-bottom:25px;
+    font-size:1.1rem;
+}
+
+.unlock-box button{
+    padding:14px 30px;
+
+    border:none;
+    border-radius:12px;
+
+    background:var(--red);
+    color:white;
+
+    font-weight:700;
+    cursor:pointer;
+}
+
+/* =========================
+   CONFETTI
+========================= */
+
+#confettiContainer{
+    position:fixed;
+    inset:0;
+
+    pointer-events:none;
+    overflow:hidden;
+
+    z-index:9998;
+}
+
+.confetti{
+    position:absolute;
+    top:-20px;
+
+    font-size:18px;
+
+    animation:fallConfetti 4s linear forwards;
+}
+
+@keyframes fallConfetti{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.floating-hearts{
+    position:fixed;
+    inset:0;
+
+    pointer-events:none;
+    overflow:hidden;
+
+    z-index:1;
+}
+
+.floating-hearts span{
+    position:absolute;
+    bottom:-50px;
+
+    animation:riseHeart 12s linear infinite;
+
+    font-size:20px;
+    opacity:.35;
+}
+
+.floating-hearts span:nth-child(1){
+    left:10%;
+    animation-delay:0s;
+}
+
+.floating-hearts span:nth-child(2){
+    left:30%;
+    animation-delay:2s;
+}
+
+.floating-hearts span:nth-child(3){
+    left:50%;
+    animation-delay:4s;
+}
+
+.floating-hearts span:nth-child(4){
+    left:70%;
+    animation-delay:6s;
+}
+
+.floating-hearts span:nth-child(5){
+    left:90%;
+    animation-delay:8s;
+}
+
+@keyframes riseHeart{
+    from{
+        transform:translateY(0);
+        opacity:.4;
+    }
+
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    text-align:center;
+    padding:30px;
+
+    color:#888;
+
+    border-top:1px solid rgba(255,255,255,.06);
+
+    font-size:.85rem;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media(max-width:768px){
+
+    nav{
+        padding:15px 5%;
+    }
+
+    nav ul{
+        gap:13px;
+    }
+
+    nav ul li a{
+        font-size:.78rem;
+    }
+
+    .hero{
+        padding:100px 6%;
+        background-position:center;
+    }
+
+    .hero-content h1{
+        font-size:2.8rem;
+    }
+
+    .hero-content h3{
+        font-size:.95rem;
+    }
+
+    .hero-content p{
+        font-size:.9rem;
+    }
+
+    .hero-buttons{
+        flex-wrap:wrap;
+    }
+
+    .section{
+        padding:70px 5%;
+    }
+
+    .grid-gallery{
+        grid-template-columns:repeat(3,1fr);
+        gap:12px;
+    }
+
+    .poster img{
+        height:220px;
+    }
+
+    .movie-card{
+        min-width:210px;
+    }
+
+    .movie-card img{
+        height:270px;
+    }
+
+    .memory-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .credits-wrapper h2{
+        font-size:1.2rem;
+    }
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:480px){
+
+    nav{
+        padding:14px 4%;
+    }
+
+    .logo{
+        font-size:1.3rem;
+        letter-spacing:1px;
+    }
+
+    nav ul{
+        gap:9px;
+    }
+
+    nav ul li a{
+        font-size:.68rem;
+    }
+
+    .hero{
+        min-height:90vh;
+        padding:100px 6% 70px;
+        background-position:center;
+    }
+
+    .hero-content h1{
+        font-size:2.25rem;
+    }
+
+    .hero-content h3{
+        font-size:.85rem;
+    }
+
+    .hero-content p{
+        font-size:.85rem;
+        line-height:1.8;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+        gap:12px;
+    }
+
+    .play-btn,
+    .info-btn{
+        width:100%;
+        padding:13px;
+    }
+
+    .section{
+        padding:65px 5%;
+    }
+
+    .section h2{
+        font-size:1.4rem;
+    }
+
+    .grid-gallery{
+        grid-template-columns:repeat(2,1fr);
+        gap:12px;
+    }
+
+    .poster img{
+        height:220px;
+    }
+
+    .movie-card{
+        min-width:180px;
+    }
+
+    .movie-card img{
+        height:230px;
+    }
+
+    .letter-box{
+        padding:24px 20px;
+        line-height:1.9;
+    }
+
+    .letter-box p{
+        font-size:.87rem;
+    }
+
+    .letter-box h3{
+        font-size:1rem;
+    }
+
+    .memory-grid{
+        grid-template-columns:repeat(3,1fr);
+        gap:10px;
+    }
+
+    .memory-card .front,
+    .memory-card .back{
+        font-size:1.8rem;
+        border-radius:12px;
+    }
+
+    .quiz-box{
+        padding:25px 18px;
+    }
+
+    .final-card{
+        padding:35px 20px;
+    }
+
+    .credits-wrapper h1{
+        font-size:2rem;
+    }
+
+    .credits-wrapper h2{
+        font-size:1.05rem;
+    }
+
+    .credits-wrapper p{
+        font-size:.8rem;
+    }
+
+    .achievement-popup{
+        right:10px;
+        top:10px;
+        font-size:.8rem;
+        padding:12px 15px;
+    }
+
+}
+
+/* =========================
+   SMALL SCREEN
+========================= */
+
+@media(max-width:350px){
+
+    nav ul{
+        gap:6px;
+    }
+
+    nav ul li a{
+        font-size:.6rem;
+    }
+
+    .logo{
+        font-size:1.1rem;
+    }
+
+    .hero-content h1{
+        font-size:1.9rem;
+    }
+
+    .grid-gallery{
+        gap:8px;
+    }
+
+    .poster img{
+        height:180px;
+    }
+
+}
